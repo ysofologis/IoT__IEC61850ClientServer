@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="LetsCode_IEC61850.Demo.Client.MainWindow"
+        Title="IEC 61850 Client - Troubleshooting Tool"
+        Width="900" Height="600">
+    <Grid RowDefinitions="Auto,Auto,*" ColumnDefinitions="200,*" Margin="10">
+        <!-- Connection Section -->
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10" Spacing="5">
+            <TextBox Text="{Binding ServerAddress}" Width="150" />
+            <TextBox Text="{Binding Port}" Width="60" />
+            <Button Content="Connect" Name="ConnectButton" Width="80" />
+            <Button Content="Disconnect" Name="DisconnectButton" Width="80" IsEnabled="False" />
+        </StackPanel>
+        
+        <!-- Data Section -->
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            
+            <TextBlock Text="Path:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox Text="{Binding Path, Mode=TwoWay}" Grid.Row="0" Grid.Column="1" Name="PathTextBox" />
+            <TextBlock Text="FC:" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="0" Grid.Column="3">
+                <ComboBoxItem Content="MX" />
+                <ComboBoxItem Content="SP" />
+                <ComboBoxItem Content="SG" />
+                <ComboBoxItem Content="SE" />
+                <ComboBoxItem Content="ST" />
+            </ComboBox>
+            
+            <TextBlock Text="Value:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox Text="{Binding Value, Mode=TwoWay}" Grid.Row="1" Grid.Column="1" Name="ValueTextBox" />
+            <Button Content="Read" Name="ReadButton" Grid.Row="1" Grid.Column="2" Margin="5,0,0,0" />
+            <Button Content="Write" Name="WriteButton" Grid.Row="1" Grid.Column="3" Margin="5,0,0,0" />
+            
+            <TextBlock Text="SBO Mode:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" />
+            <CheckBox IsChecked="{Binding IsSboMode}" Grid.Row="2" Grid.Column="1" Name="SboToggle" />
+        </Grid>
+        
+        <!-- Log Section -->
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Clear Log" Name="ClearLogButton" Width="80" />
+            </StackPanel>
+            
+            <TextBox Grid.Row="1" Text="{Binding LogMessages}" IsReadOnly="True" />
+        </Grid>
+    </Grid>
+</Window>
